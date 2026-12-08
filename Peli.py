@@ -1,45 +1,51 @@
 import pygame
-from objects import pelaaja
-
-
-#PÄÄSILMUKKA
+from objects.pelaaja import Pelaaja
+from objects.vihollinen import Vihollinen
 
 class Peli:
+    def __init__(self):
+        pygame.init()
+        self.leveys = 800
+        self.korkeus = 600
+        self.näyttö = pygame.display.set_mode((self.leveys, self.korkeus))
+        pygame.display.set_caption("TOWER DEFENSE")
 
-    #ASETUKSET
-    pygame.init()
+        self.fps = pygame.time.Clock()
+        self.päällä = True
 
-    leveys = 800
-    korkeus = 600
-    näyttö = pygame.display.set_mode((leveys, korkeus))
-    pygame.display.set_caption("TOWER DEFENSE")
+        #Pelaaja
+        self.pelaaja = Pelaaja(375, 275, 100, 50, "green", 250)
 
-    fps = pygame.time.Clock()
+        #Viholliset
+        self.vihollinen = Vihollinen(375, 0, 40, 1)
 
-    päällä = True
 
-    #Pelaaja
-    pelaaja = pelaaja.Pelaaja(375, 275, 100, 50, "green")
+    def main(self):
+        while self.päällä:
 
-    #SILMUKKA
-    while päällä:
+            #Kun painat X peli sammuu
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    self.päällä = False
 
-        #Jos klikkaa X niin peli sammuu
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                päällä = False
+            #taustaväri
+            self.näyttö.fill("black")
 
-        #Näytön väri
-        näyttö.fill("black")
+            #Renderöidään peli tänne
+            self.pelaaja.piirrä(self.näyttö)
+            self.vihollinen.päivitä(self.näyttö, self.pelaaja)
 
-        #RENDERAA PELI TÄHÄN
+            #Jos vihollinen tulee areaRangelle
+            if self.pelaaja.onko_kantamalla(self.vihollinen):
+                print("Vihollinen tuli aluelle")
+                print("Ammu")
 
-        #PelaajaTorni:
-        pelaaja.piirrä(näyttö)
-        #flippaa screeni jotta kaikki asiat ilmestyvät näytölle
-        pygame.display.flip()
+            #Asetetaan fps ja flipataan näyttö jotta kaikki tulee näkyville
+            pygame.display.flip()
+            self.fps.tick(60)
 
-        fps.tick(60) #limitataaan fps 60
+        pygame.quit()
 
-    pygame.quit()
 
+peli = Peli()
+peli.main()

@@ -4,6 +4,7 @@ import math
 from objects.pelaaja import Pelaaja
 from objects.vihollinen import Vihollinen
 from objects.ammus import Ammus
+from systeemit.GUI import GUI
 
 class Peli:
     def __init__(self):
@@ -28,6 +29,9 @@ class Peli:
         self.ammukset = []
         self.cooldown = 500 #millisekunteja 500 = 0.5
         self.viimelaukaus = 0
+
+        #GUI
+        self.gui = GUI(self.näyttö)
 
     #Luo vihollisen aina kun cooldown on menny
     def Luo_vihollinen(self):
@@ -100,6 +104,9 @@ class Peli:
                     # Jos ammus lentää ruudun ulkopuolelle poistetaan ammus
                     elif not self.näyttö.get_rect().colliderect(ammus.rect):
                         self.ammukset.remove(ammus)
+
+            #Piirretään GUI
+            self.gui.piirrä()
 
             #Asetetaan fps ja flipataan näyttö jotta kaikki tulee näkyville
             pygame.display.flip()

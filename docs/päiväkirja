@@ -1,5 +1,8 @@
 Ti 8.12.2026
-Tunnit:
-Mitä tein:
-Mitä opin:
-Ongelmat ja ratkaisut:
+Tunnit: 5
+Mitä tein: Tein pelaajalle perus logiikan, viholliselle peruslogiikan ja ammuksen peruslogiikan.
+Suunnittelin vähän lisää.
+Mitä opin: Opin enemmän pygamen hitboxeista ja miten collisionit toimii.
+Ongelmat ja ratkaisut: Yksi ongelma kun loin vihollista oli, että se liikkui pelaajan sisälle.
+Ratkaisu oli se, että tallensin vanhan sijainnin ja aina kun colliderit osui niin vihollinen lopettaa liikkumisen ja menee
+vanhaan paikkaansa.

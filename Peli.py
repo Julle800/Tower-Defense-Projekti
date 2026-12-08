@@ -19,7 +19,7 @@ class Peli:
     päällä = True
 
     #Pelaaja
-    pelaaja = pelaaja.Pelaaja(375, 300, 100, 50, "green")
+    pelaaja = pelaaja.Pelaaja(375, 275, 100, 50, "green")
 
     #SILMUKKA
     while päällä:
@@ -33,7 +33,7 @@ class Peli:
         näyttö.fill("black")
 
         #RENDERAA PELI TÄHÄN
-        
+
         #PelaajaTorni:
         pelaaja.piirrä(näyttö)
         #flippaa screeni jotta kaikki asiat ilmestyvät näytölle

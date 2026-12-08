@@ -2,11 +2,11 @@ import pygame
 
 class Vihollinen:
 
-    def __init__(self, x, y, koko, nopeus):
-        #Alusta parametrit
+    def __init__(self, x, y, koko, nopeus, health):
         self.pos = pygame.math.Vector2(x, y)
         self.koko = koko
         self.nopeus = nopeus
+        self.health = health
 
         #Vihollisen rect
         self.rect = pygame.Rect(x, y, self.koko, self.koko)

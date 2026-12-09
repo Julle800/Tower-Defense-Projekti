@@ -42,7 +42,7 @@ class Peli:
         self.tietokanta = Tietokanta()
 
         # GUI
-        self.gui = GUI(self.näyttö)
+        self.gui = GUI(self.näyttö, self.pelaaja)
 
     # Luo vihollisen aina kun cooldown on menny
     def Luo_vihollinen(self):
@@ -105,6 +105,7 @@ class Peli:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     self.päällä = False
+                self.gui.käsittele_tapahtuma(event)
 
             # Jos pelaajan hp loppuu peli päättyy
             if self.pelaaja.playerhealth <= 0:

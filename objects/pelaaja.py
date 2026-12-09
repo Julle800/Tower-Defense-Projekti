@@ -36,4 +36,4 @@ class Pelaaja:
         pygame.draw.rect(näyttö, self.väri, (self.rect))
 
         #Piirtää hitboxin Vain testausta varten
-        pygame.draw.rect(näyttö, "red", self.rect, 2)
+        #pygame.draw.rect(näyttö, "red", self.rect, 2)

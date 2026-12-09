@@ -52,4 +52,4 @@ class Vihollinen:
         pygame.draw.rect(näyttö, "red",(self.rect))
 
         #Piirtää hitboxin Vain testausta varten
-        pygame.draw.rect(näyttö, "green", self.rect, 2)
+        #pygame.draw.rect(näyttö, "green", self.rect, 2)

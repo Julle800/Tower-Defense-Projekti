@@ -38,6 +38,8 @@ class Peli:
         # Pisteet ja aika
         self.score = scoreJAaika()
 
+        self.päivitä_vaikeus()
+
         # Tietokanta
         self.tietokanta = Tietokanta()
 
@@ -48,16 +50,33 @@ class Peli:
     def Luo_vihollinen(self):
         nyt = pygame.time.get_ticks()
         if nyt - self.viimeluominen >= self.luomisCD:
-            kulma = random.uniform(0, 2 * math.pi)
-            etäisyys = 500  # Tarpeeksi iso, jotta on aina 800x600 ruudun ulkopuolella
 
-            x = self.pelaaja.rect.centerx + math.cos(kulma) * etäisyys
-            y = self.pelaaja.rect.centery + math.sin(kulma) * etäisyys
+            for _ in range(self.luomis_määrä):
+                kulma = random.uniform(0, 2 * math.pi)
+                etäisyys = 500
 
-            uusi_vihollinen = Vihollinen(x, y, 40, 1, 50)
+                x = self.pelaaja.rect.centerx + math.cos(kulma) * etäisyys
+                y = self.pelaaja.rect.centery + math.sin(kulma) * etäisyys
 
-            self.viholliset.append(uusi_vihollinen)
-            self.viimeluominen = nyt
+                uusi_vihollinen = Vihollinen(
+                    x, y, 40,
+                    self.vihollis_nopeus,
+                    self.vihollis_health,
+                    self.vihollis_vahinko
+                )
+                self.viholliset.append(uusi_vihollinen)
+
+            self.viimeluominen = nyt  # vain kerran
+
+    #Tekee vihollisista vaikeampia
+    def päivitä_vaikeus(self):
+        self.taso = self.score.aika_sekunteina() // 30  #Aina kun 30sekuntia mennyt vihollinen vaikeentuu
+
+        self.luomisCD = max(1000, 3000 * 0.9 ** self.taso)  #aloitus 3000 minimi 1000
+        self.luomis_määrä = min(4, 1 + self.taso // 3)  #aloitus 1 maximi 4
+        self.vihollis_health = min(200, 50 + self.taso * 10) #aloitus 50 maximi 200
+        self.vihollis_nopeus = min(2.5, 1 + self.taso * 0.1)    #aloitus 1 maximi 2.5
+        self.vihollis_vahinko = min(25, 10 + self.taso) #aloitus 10 maximi 25
 
     # Game over: tallennetaan tulos, näytetään ennätykset ja odotetaan näppäintä
     def game_over(self):
@@ -119,6 +138,7 @@ class Peli:
             self.pelaaja.piirrä(self.näyttö)
 
             # Luodaan Vihollisia
+            self.päivitä_vaikeus()
             self.Luo_vihollinen()
 
             # Vihollisten päivitys ja ampuminen

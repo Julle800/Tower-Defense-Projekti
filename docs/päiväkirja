@@ -9,7 +9,8 @@ vanhaan paikkaansa.
 
 
 Ke 9.12.2026
-Tunnit:
-Mitä tein:
-Mitä opin
-Ongelmat ja ratkaisut:
+Tunnit: 5
+Mitä tein: Tein Tietokannan, score ja aika systeemin, myös paras score ja aika jotka on tietokannassa. Päivitys GUI:n aloitusta
+ja vihollisten vaikeuttaminen ajan myötä. Käytin claudea apuna tietokannassa ja siinä, että gui näyttäisi vähän paremmalta kuin vain neliöltä.
+Mitä opin: Opin lisää tietokannoista.
+Ongelmat ja ratkaisut: Tänään ei ollut suurempia ongelmia yksi bugi ampumisen kanssa, mutta se johtui vain rakenteesta.

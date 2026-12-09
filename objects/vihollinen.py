@@ -2,17 +2,17 @@ import pygame
 
 class Vihollinen:
 
-    def __init__(self, x, y, koko, nopeus, health):
+    def __init__(self, x, y, koko, nopeus, health, vahinko=10):
         self.pos = pygame.math.Vector2(x, y)
         self.koko = koko
         self.nopeus = nopeus
         self.health = health
+        self.vahinko = vahinko
 
         #Vihollisen rect
         self.rect = pygame.Rect(x, y, self.koko, self.koko)
 
-        # damage ja attackspeed
-        self.vahinko = 10
+        #attackspeed
         self.lyönti_viive = 1000
         self.viime_lyönti = 0
 

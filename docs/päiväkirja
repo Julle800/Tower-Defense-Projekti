@@ -14,3 +14,10 @@ Mitä tein: Tein Tietokannan, score ja aika systeemin, myös paras score ja aika
 ja vihollisten vaikeuttaminen ajan myötä. Käytin claudea apuna tietokannassa ja siinä, että gui näyttäisi vähän paremmalta kuin vain neliöltä.
 Mitä opin: Opin lisää tietokannoista.
 Ongelmat ja ratkaisut: Tänään ei ollut suurempia ongelmia yksi bugi ampumisen kanssa, mutta se johtui vain rakenteesta.
+
+
+To 10.12.2026
+Tunnit: 5
+Mitä tein: Tein upgrade systeemin ja GUI upgrade napeille, lisäsin health regenerationin ja healthbarin.
+Mitä opin: Opin kuinka käyttää listoja ja for looppeja, jotta pystyy tehdä samanlaisen asian mutta eri arvoilla ja jotta ei tarvitse tehdä samaa koodia monelle eri asialle.
+Ongelmat ja ratkaisut: Pygamella on paljon hankalampaa tehdä tämänkaltaisia projekteja verrattuna, että tekisi vaikka Unityllä, mutta tähän mennessä olen saanut asioita tehtyä ilman bugeja joiden korjaus veisi paljon aikaa.

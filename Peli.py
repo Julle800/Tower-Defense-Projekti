@@ -23,7 +23,7 @@ class Peli:
         self.päällä = True
 
         # Pelaaja
-        self.pelaaja = Pelaaja(375, 275, 100, 50, "green", 250)
+        self.pelaaja = Pelaaja(375, 275, 100, 50, "black", 250)
 
         # Viholliset
         self.viholliset = []

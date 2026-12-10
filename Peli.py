@@ -34,6 +34,7 @@ class Peli:
         self.ammukset = []
         self.cooldown = 500  # millisekunteja 500 = 0.5
         self.viimelaukaus = 0
+        self.ammus_damage = 25
 
         # Pisteet ja aika
         self.score = scoreJAaika()
@@ -72,15 +73,38 @@ class Peli:
     def päivitä_vaikeus(self):
         self.taso = self.score.aika_sekunteina() // 30  #Aina kun 30sekuntia mennyt vihollinen vaikeentuu
 
-        self.luomisCD = max(1000, 3000 * 0.9 ** self.taso)  #aloitus 3000 minimi 1000
-        self.luomis_määrä = min(4, 1 + self.taso // 3)  #aloitus 1 maximi 4
+        self.luomisCD = max(500, 3000 * 0.9 ** self.taso)  #aloitus 3000 minimi 500
+        self.luomis_määrä = min(6, 1 + self.taso // 3)  #aloitus 1 maximi 6
         self.vihollis_health = min(200, 50 + self.taso * 10) #aloitus 50 maximi 200
         self.vihollis_nopeus = min(2.5, 1 + self.taso * 0.1)    #aloitus 1 maximi 2.5
         self.vihollis_vahinko = min(25, 10 + self.taso) #aloitus 10 maximi 25
 
+
+    #Funktio päivitysten ostamiseen
+    def osta_päivitys(self, p):
+        if p["taso"] >= p["max_taso"]:
+            return
+        if not self.score.kuluta(p["hinta"]):
+            return
+
+        p["taso"] += 1
+        p["hinta"] = int(p["hinta"] * 1.3) + 1
+
+        if p["nimi"] == "Damage":
+            self.ammus_damage += 5
+        elif p["nimi"] == "Firerate":
+            self.cooldown = max(100, self.cooldown * 0.88)
+        elif p["nimi"] == "Range":
+            self.pelaaja.areaRange += 30
+        elif p["nimi"] == "Health":
+            self.pelaaja.playerhealth += 25
+            self.pelaaja.max_health += 25
+        elif p["nimi"] == "Regen":
+            self.pelaaja.regen_per_sek += 0.5
+
     # Game over: tallennetaan tulos, näytetään ennätykset ja odotetaan näppäintä
     def game_over(self):
-        pisteet = self.score.pisteet
+        pisteet = self.score.pisteet_yhteensä
         aika = self.score.aika_sekunteina()
 
         # Tarkistetaan ennätykset ENNEN tallennusta
@@ -91,7 +115,7 @@ class Peli:
         iso = pygame.font.SysFont("arial", 60)
         pieni = pygame.font.SysFont("arial", 28)
 
-        #GUI osuus
+        #GameOverGui myöhemmin ehkä erilliseen scriptiin
         rivit = [
             (iso, "GAME OVER", "red"),
             (pieni, f"Pisteet: {pisteet}" + ("  UUSI ENNÄTYS!" if uusi_pisteet else ""), "black"),
@@ -124,7 +148,10 @@ class Peli:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     self.päällä = False
-                self.gui.käsittele_tapahtuma(event)
+                #Käsitellään täällä myös päivitys tapahtumat
+                ostettu = self.gui.käsittele_tapahtuma(event)
+                if ostettu:
+                    self.osta_päivitys(ostettu)
 
             # Jos pelaajan hp loppuu peli päättyy
             if self.pelaaja.playerhealth <= 0:
@@ -136,6 +163,9 @@ class Peli:
 
             # Renderöidään peli tänne
             self.pelaaja.piirrä(self.näyttö)
+
+            #Päivitetään pelaajan regen
+            self.pelaaja.päivitä_regen()
 
             # Luodaan Vihollisia
             self.päivitä_vaikeus()
@@ -155,7 +185,7 @@ class Peli:
                             vihollinen.rect.center,
                             10,  # koko
                             7,   # nopeus
-                            25   # damage
+                            self.ammus_damage   # damage
                         )
                         self.ammukset.append(uusi_ammus)
                         self.viimelaukaus = nyt
@@ -185,7 +215,7 @@ class Peli:
             self.score.piirrä(self.näyttö)
 
             # Piirretään GUI
-            self.gui.piirrä()
+            self.gui.piirrä(self.score.pisteet)
 
             # Asetetaan fps ja flipataan näyttö jotta kaikki tulee näkyville
             pygame.display.flip()

@@ -100,7 +100,7 @@ class Peli:
             self.pelaaja.playerhealth += 25
             self.pelaaja.max_health += 25
         elif p["nimi"] == "Regen":
-            self.pelaaja.regen_per_sek += 0.5
+            self.pelaaja.regenrate += 0.5
 
     # Game over: tallennetaan tulos, näytetään ennätykset ja odotetaan näppäintä
     def game_over(self):

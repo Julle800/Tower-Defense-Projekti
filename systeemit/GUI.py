@@ -33,10 +33,24 @@ class GUI:
                 55
             )
 
+        #NopeutusNappi
+        self.nopeudet = [1, 3, 5]
+        self.nopeusIndeksi = 0
+        self.nopeus = 1
+
+        self.nopeus_nappi = pygame.Rect(10, 550, 40, 40)
+
 
     #funktio joka käsittelee miten päivitys boxi avautuu ja päivitys napin painallukset
     def käsittele_tapahtuma(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1: #jos klikkaat hiiren vasemmalla
+            #Nopeus napin klikkaus
+            if self.nopeus_nappi.collidepoint(event.pos):
+                self.nopeusIndeksi = (self.nopeusIndeksi + 1) % len(self.nopeudet)
+                self.nopeus = self.nopeudet[self.nopeusIndeksi]
+                return None
+
+
             if self.pelaaja.rect.collidepoint(event.pos):   #jos klikkaat pelaajaa
                 self.valikko_auki = not self.valikko_auki
                 #print("Valikko auki:", self.valikko_auki)
@@ -55,6 +69,22 @@ class GUI:
 
         otsikko = self.fontti.render("Päivitykset", True, "white")
         self.näyttö.blit(otsikko, otsikko.get_rect(midtop=(self.valikko_box.centerx, self.valikko_box.top + 15)))
+
+
+    def piirrä_nopeus_nappi(self):
+        #Hover väri
+        if self.nopeus_nappi.collidepoint(pygame.mouse.get_pos()):
+            väri = (90, 90, 90)
+        else:
+            väri = (40, 40, 40)
+
+        #piirrä boxit
+        pygame.draw.rect(self.näyttö, väri, self.nopeus_nappi, border_radius=8)
+        pygame.draw.rect(self.näyttö, "white", self.nopeus_nappi, width=2, border_radius= 8)
+
+        #Teksti
+        nopeus_teksti = self.pieni_fontti.render(f"{self.nopeus}X", True, "white")
+        self.näyttö.blit(nopeus_teksti, nopeus_teksti.get_rect(center=self.nopeus_nappi.center))
 
     #piirtää päivitysnapit
     def piirrä_päivitykset(self, pisteet):
@@ -93,6 +123,8 @@ class GUI:
             self.näyttö.blit(hinta_teksti, hinta_teksti.get_rect(midleft=(p["rect"].left + 10, p["rect"].centery + 10)))
 
     def piirrä(self, pisteet):
+        #piirrä nopeus nappi
+        self.piirrä_nopeus_nappi()
 
         #Piirrä upgrade GUI jos valikko on auki myös upgrade napit
         if self.valikko_auki:

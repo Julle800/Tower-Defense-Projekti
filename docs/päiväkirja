@@ -21,3 +21,12 @@ Tunnit: 5
 Mitä tein: Tein upgrade systeemin ja GUI upgrade napeille, lisäsin health regenerationin ja healthbarin.
 Mitä opin: Opin kuinka käyttää listoja ja for looppeja, jotta pystyy tehdä samanlaisen asian mutta eri arvoilla ja jotta ei tarvitse tehdä samaa koodia monelle eri asialle.
 Ongelmat ja ratkaisut: Pygamella on paljon hankalampaa tehdä tämänkaltaisia projekteja verrattuna, että tekisi vaikka Unityllä, mutta tähän mennessä olen saanut asioita tehtyä ilman bugeja joiden korjaus veisi paljon aikaa.
+
+
+Pe 11.12.2026
+Tunnit: 5
+Mitä tein: Tein ajan nopeutus napin korjasin bugeja siistin rakennetta tein erillisen gameover luokan ja paransin sen GUI:ta Käytin claudea GUI:n kanssa apuna.
+Tein myös DMG flash effecktin kun ammus osuu viholliseen, mutta se näyttää vähän oudolta nopeassa ajassa ja pitäisi olla vihollisen kuolema effeckti, jotta näyttäisi fiksulta.
+Mitä opin: Opin kuinka melkeinpä kaikki koodi kannattaa jakaa omiin luokkiin ja funktioihin jotta, asioita on helpompi muokata ja modata vaikka se saattaisi olla vaikeampaa.
+Ongelmat ja ratkaisut: Oli health regenerationin kanssa virhe, mutta korjasin sen olin vain käyttänyt väärää muuttuja nimeä. Hover väri ei myöskään toiminut päivitys napeissa,
+mutta ratkaisu oli onneksi helppo.

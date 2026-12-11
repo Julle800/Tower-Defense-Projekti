@@ -20,7 +20,7 @@ class Pelaaja:
 
     #Health bar piirtäminen täällä
     def piirrä_healthbar(self, näyttö):
-        leveys = 60
+        leveys = 100
         korkeus = 8
         x = self.rect.centerx - leveys // 2
         y = self.rect.top - 15

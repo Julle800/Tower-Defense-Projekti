@@ -100,7 +100,7 @@ class Peli:
         if p["nimi"] == "Damage":
             self.ammus_damage += 30
         elif p["nimi"] == "Firerate":
-            self.cooldown = max(10, self.cooldown * 0.88)
+            self.cooldown = max(50, self.cooldown * 0.85)
         elif p["nimi"] == "Range":
             self.pelaaja.areaRange += 40
         elif p["nimi"] == "Health":
@@ -108,6 +108,8 @@ class Peli:
             self.pelaaja.max_health += 40
         elif p["nimi"] == "Regeneration":
             self.pelaaja.regenrate += 5
+
+        print(f"Damage: {self.ammus_damage}, CD: {self.cooldown}, Range: {self.pelaaja.areaRange}, Health: {self.pelaaja.playerhealth}, regenration: {self.pelaaja.regenrate}")
 
     #Funktio jotta gameOver on helppo kutsua mainissa
     def game_over(self):
@@ -157,6 +159,7 @@ class Peli:
             for vihollinen in self.viholliset:
                 if ammus.rect.colliderect(vihollinen.rect):
                     vihollinen.health -= ammus.damage
+                    vihollinen.flash(self.pelin_aika) #DMG FLASH
                     osui = True
                     break
 

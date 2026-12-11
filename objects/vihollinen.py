@@ -9,6 +9,9 @@ class Vihollinen:
         self.health = health
         self.vahinko = vahinko
 
+        self.väri = "red"   #Käytä tätä värin laitossa
+        self.flash_loppu = 0
+
         #Vihollisen rect
         self.rect = pygame.Rect(x, y, self.koko, self.koko)
 
@@ -16,9 +19,16 @@ class Vihollinen:
         self.lyönti_viive = 1000
         self.viime_lyönti = 0
 
+
+    #Funktio vihollisen dmg välähdykseen
+    def flash(self, nyt, kesto=100):
+        self.flash_loppu = nyt + kesto
+
+
     #Päivittää Vihollisen
 
     def päivitä(self, näyttö, pelaaja, nyt):
+        self.väri = "white" if nyt < self.flash_loppu else "red" #DMG FLASH
         kohde = pygame.math.Vector2(pelaaja.rect.center)
         suunta = kohde - self.pos
 
@@ -43,7 +53,7 @@ class Vihollinen:
     def piirrä(self, näyttö):
 
         #piirtää vihollisen
-        pygame.draw.rect(näyttö, "red",(self.rect))
+        pygame.draw.rect(näyttö, self.väri,(self.rect))
 
         #Piirtää hitboxin Vain testausta varten
         #pygame.draw.rect(näyttö, "green", self.rect, 2)

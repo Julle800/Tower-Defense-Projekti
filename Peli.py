@@ -7,6 +7,7 @@ from objects.vihollinen import Vihollinen
 from objects.ammus import Ammus
 
 from systeemit.GUI import GUI
+from systeemit.gameover import GameOver
 from systeemit.scoreJAaika import scoreJAaika
 from systeemit.tietokanta import Tietokanta
 
@@ -48,6 +49,10 @@ class Peli:
 
         # GUI
         self.gui = GUI(self.näyttö, self.pelaaja)
+
+        #GameOver
+        self.gameover_ruutu = GameOver(self.näyttö)
+        self.tulos = "lopeta"
 
     # Luo vihollisen aina kun cooldown on menny
     def Luo_vihollinen(self):
@@ -104,7 +109,7 @@ class Peli:
         elif p["nimi"] == "Regeneration":
             self.pelaaja.regenrate += 5
 
-    # Game over: tallennetaan tulos, näytetään ennätykset ja odotetaan näppäintä
+    #Funktio jotta gameOver on helppo kutsua mainissa
     def game_over(self):
         pisteet = self.score.pisteet_yhteensä
         aika = self.score.aika_sekunteina()
@@ -114,33 +119,11 @@ class Peli:
         uusi_aika = aika > self.tietokanta.paras_aika()
         self.tietokanta.tallenna_tulos(pisteet, aika)
 
-        iso_fontti = pygame.font.SysFont("arial", 60)
-        pieni_fontti = pygame.font.SysFont("arial", 28)
-
-        rivit = [
-            (iso_fontti, "GAME OVER", "red"),
-            (pieni_fontti, f"Pisteet: {pisteet}" + ("  UUSI ENNÄTYS!" if uusi_pisteet else ""), "black"),
-            (pieni_fontti, f"Aika: {aika} s" + ("  UUSI ENNÄTYS!" if uusi_aika else ""), "black"),
-            (pieni_fontti, f"Paras: {self.tietokanta.paras_pisteet()} pistettä / {self.tietokanta.paras_aika()} s", "black"),
-            (pieni_fontti, "Paina mitä tahansa näppäintä lopettaaksesi", "gray30"),
-        ]
-
-        odottaa = True
-        while odottaa:
-            for event in pygame.event.get():
-                if event.type in (pygame.QUIT, pygame.KEYDOWN):
-                    odottaa = False
-
-            self.näyttö.fill("lightgray")
-            y = 150
-            for fontti, teksti, väri in rivit:
-                kuva = fontti.render(teksti, True, väri)
-                self.näyttö.blit(kuva, kuva.get_rect(center=(self.leveys // 2, y)))
-                y += 60
-            pygame.display.flip()
-            self.fps.tick(30)
-
-        self.päällä = False
+        return self.gameover_ruutu.näytä(
+            pisteet, aika, uusi_pisteet, uusi_aika,
+            self.tietokanta.paras_pisteet(), self.tietokanta.paras_aika(),
+            self.fps
+        )
 
     #Kaikki peliin liikkuva logiikka
     def päivitä_peli(self):
@@ -209,7 +192,7 @@ class Peli:
                     self.osta_päivitys(ostettu)
 
             if self.pelaaja.playerhealth <= 0:
-                self.game_over()
+                self.tulos = self.game_over()
                 break
 
             # Pelilogiikka ajetaan nopeuden verran kertoja per frame
@@ -224,8 +207,11 @@ class Peli:
             self.fps.tick(60)
 
         self.tietokanta.sulje()
-        pygame.quit()
+        return self.tulos
 
-
-peli = Peli()
-peli.main()
+# suljetaan peli vain jos pelaaja haluaa lopettaa
+while True:
+    peli = Peli()
+    if peli.main() != "uusi":
+        break
+pygame.quit()

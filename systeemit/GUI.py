@@ -34,7 +34,7 @@ class GUI:
             )
 
         #NopeutusNappi
-        self.nopeudet = [1, 3, 5, 10]
+        self.nopeudet = [1, 3, 5, 10, 100]
         self.nopeusIndeksi = 0
         self.nopeus = 1
 

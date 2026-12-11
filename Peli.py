@@ -73,9 +73,9 @@ class Peli:
 
     #Tekee vihollisista vaikeampia
     def päivitä_vaikeus(self):
-        self.taso = self.score.aika_sekunteina() // 30  #Aina kun 30sekuntia mennyt vihollinen vaikeentuu
+        self.taso = self.score.aika_sekunteina() // 60  #Aina kun jokin määrä sekuntia mennyt vihollinen vaikeentuu
 
-        self.luomisCD = max(500, 3000 * 0.9 ** self.taso)  #aloitus 3000 minimi 500
+        self.luomisCD = max(500, 3000 * 0.9 ** self.taso)  #aloitus 3000 minimi 1000
         self.luomis_määrä = min(6, 1 + self.taso // 3)  #aloitus 1 maximi 6
         self.vihollis_health = min(200, 50 + self.taso * 10) #aloitus 50 maximi 200
         self.vihollis_nopeus = min(2.5, 1 + self.taso * 0.1)    #aloitus 1 maximi 2.5
@@ -90,19 +90,19 @@ class Peli:
             return
 
         p["taso"] += 1
-        p["hinta"] = int(p["hinta"] * 1.3) + 1
+        p["hinta"] = int(p["hinta"] * 1.25) + 1
 
         if p["nimi"] == "Damage":
-            self.ammus_damage += 5
+            self.ammus_damage += 30
         elif p["nimi"] == "Firerate":
-            self.cooldown = max(100, self.cooldown * 0.88)
+            self.cooldown = max(10, self.cooldown * 0.88)
         elif p["nimi"] == "Range":
-            self.pelaaja.areaRange += 30
+            self.pelaaja.areaRange += 40
         elif p["nimi"] == "Health":
-            self.pelaaja.playerhealth += 25
-            self.pelaaja.max_health += 25
+            self.pelaaja.playerhealth += 40
+            self.pelaaja.max_health += 40
         elif p["nimi"] == "Regeneration":
-            self.pelaaja.regenrate += 0.5
+            self.pelaaja.regenrate += 5
 
     # Game over: tallennetaan tulos, näytetään ennätykset ja odotetaan näppäintä
     def game_over(self):
@@ -114,16 +114,15 @@ class Peli:
         uusi_aika = aika > self.tietokanta.paras_aika()
         self.tietokanta.tallenna_tulos(pisteet, aika)
 
-        iso = pygame.font.SysFont("arial", 60)
-        pieni = pygame.font.SysFont("arial", 28)
+        iso_fontti = pygame.font.SysFont("arial", 60)
+        pieni_fontti = pygame.font.SysFont("arial", 28)
 
-        #GameOverGui myöhemmin ehkä erilliseen scriptiin
         rivit = [
-            (iso, "GAME OVER", "red"),
-            (pieni, f"Pisteet: {pisteet}" + ("  UUSI ENNÄTYS!" if uusi_pisteet else ""), "black"),
-            (pieni, f"Aika: {aika} s" + ("  UUSI ENNÄTYS!" if uusi_aika else ""), "black"),
-            (pieni, f"Paras: {self.tietokanta.paras_pisteet()} pistettä / {self.tietokanta.paras_aika()} s", "black"),
-            (pieni, "Paina mitä tahansa näppäintä lopettaaksesi", "gray30"),
+            (iso_fontti, "GAME OVER", "red"),
+            (pieni_fontti, f"Pisteet: {pisteet}" + ("  UUSI ENNÄTYS!" if uusi_pisteet else ""), "black"),
+            (pieni_fontti, f"Aika: {aika} s" + ("  UUSI ENNÄTYS!" if uusi_aika else ""), "black"),
+            (pieni_fontti, f"Paras: {self.tietokanta.paras_pisteet()} pistettä / {self.tietokanta.paras_aika()} s", "black"),
+            (pieni_fontti, "Paina mitä tahansa näppäintä lopettaaksesi", "gray30"),
         ]
 
         odottaa = True

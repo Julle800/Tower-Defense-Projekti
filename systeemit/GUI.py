@@ -58,7 +58,7 @@ class GUI:
             elif self.valikko_auki:
                 for p in self.päivitykset:
                     if p["rect"].collidepoint(event.pos):
-                        print("Ostettiin: ", p["nimi"])
+                        #print("Ostettiin: ", p["nimi"])
                         return p
         return None
 
@@ -104,7 +104,7 @@ class GUI:
 
 
             #piirrä boxit
-            pygame.draw.rect(self.näyttö, (60, 60, 60), p["rect"], border_radius=8)
+            pygame.draw.rect(self.näyttö, väri, p["rect"], border_radius=8)
             pygame.draw.rect(self.näyttö, "white", p["rect"], width=2, border_radius=8)
 
             #nimi ja taso, sekä hinta

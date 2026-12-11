@@ -38,6 +38,8 @@ class Peli:
 
         # Pisteet ja aika
         self.score = scoreJAaika()
+        self.DT = 1000 / 60      # yhden päivitysaskeleen pituus millisekunteina
+        self.pelin_aika = 0      # pelin oma kello
 
         self.päivitä_vaikeus()
 
@@ -49,7 +51,7 @@ class Peli:
 
     # Luo vihollisen aina kun cooldown on menny
     def Luo_vihollinen(self):
-        nyt = pygame.time.get_ticks()
+        nyt = self.pelin_aika
         if nyt - self.viimeluominen >= self.luomisCD:
 
             for _ in range(self.luomis_määrä):
@@ -99,7 +101,7 @@ class Peli:
         elif p["nimi"] == "Health":
             self.pelaaja.playerhealth += 25
             self.pelaaja.max_health += 25
-        elif p["nimi"] == "Regen":
+        elif p["nimi"] == "Regeneration":
             self.pelaaja.regenrate += 0.5
 
     # Game over: tallennetaan tulos, näytetään ennätykset ja odotetaan näppäintä
@@ -141,83 +143,84 @@ class Peli:
 
         self.päällä = False
 
+    #Kaikki peliin liikkuva logiikka
+    def päivitä_peli(self):
+        #päivitä aika, score ja regen
+        self.pelin_aika += self.DT
+        self.score.päivitä(self.DT)
+        self.pelaaja.päivitä_regen(self.DT / 1000)
+
+        #vaikeus ja vihollisen luonti
+        self.päivitä_vaikeus()
+        self.Luo_vihollinen()
+
+        #ampuminen
+        for vihollinen in self.viholliset:
+            vihollinen.päivitä(self.näyttö, self.pelaaja, self.pelin_aika)
+
+            if self.pelaaja.onko_kantamalla(vihollinen):
+                if self.pelin_aika - self.viimelaukaus >= self.cooldown:
+                    self.ammukset.append(Ammus(
+                        self.pelaaja.rect.centerx,
+                        self.pelaaja.rect.centery,
+                        vihollinen.rect.center,
+                        10, 7, self.ammus_damage
+                    ))
+                    self.viimelaukaus = self.pelin_aika
+
+        for ammus in self.ammukset[:]:
+            ammus.päivitä()
+
+            osui = False
+            for vihollinen in self.viholliset:
+                if ammus.rect.colliderect(vihollinen.rect):
+                    vihollinen.health -= ammus.damage
+                    osui = True
+                    break
+
+            if osui or not self.näyttö.get_rect().colliderect(ammus.rect):
+                self.ammukset.remove(ammus)
+
+        #vihollisen kuolema ja pisteiden saanti
+        for vihollinen in self.viholliset[:]:
+            if vihollinen.health <= 0:
+                self.viholliset.remove(vihollinen)
+                self.score.lisää_pisteitä(3)
+
+    #Oma funktio kaiken piirtämiseen
+    def piirrä_peli(self):
+        self.näyttö.fill("lightgray")
+        self.pelaaja.piirrä(self.näyttö)
+        for vihollinen in self.viholliset:
+            vihollinen.piirrä(self.näyttö)
+        for ammus in self.ammukset:
+            ammus.piirrä(self.näyttö)
+        self.score.piirrä(self.näyttö)
+        self.gui.piirrä(self.score.pisteet)
+
+    #Ajaa pelin
     def main(self):
         while self.päällä:
 
-            # Kun painat X peli sammuu
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     self.päällä = False
-                #Käsitellään täällä myös päivitys tapahtumat
                 ostettu = self.gui.käsittele_tapahtuma(event)
                 if ostettu:
                     self.osta_päivitys(ostettu)
 
-            # Jos pelaajan hp loppuu peli päättyy
             if self.pelaaja.playerhealth <= 0:
                 self.game_over()
                 break
 
-            # taustaväri
-            self.näyttö.fill("lightgray")
+            # Pelilogiikka ajetaan nopeuden verran kertoja per frame
+            for _ in range(self.gui.nopeus):
+                self.päivitä_peli()
+                if self.pelaaja.playerhealth <= 0:
+                    break
 
-            # Renderöidään peli tänne
-            self.pelaaja.piirrä(self.näyttö)
+            self.piirrä_peli()
 
-            #Päivitetään pelaajan regen
-            self.pelaaja.päivitä_regen()
-
-            # Luodaan Vihollisia
-            self.päivitä_vaikeus()
-            self.Luo_vihollinen()
-
-            # Vihollisten päivitys ja ampuminen
-            for vihollinen in self.viholliset:
-                vihollinen.päivitä(self.näyttö, self.pelaaja)
-
-                # Ampuminen kun vihollinen on kantamalla
-                if self.pelaaja.onko_kantamalla(vihollinen):
-                    nyt = pygame.time.get_ticks()
-                    if nyt - self.viimelaukaus >= self.cooldown:
-                        uusi_ammus = Ammus(
-                            self.pelaaja.rect.centerx,
-                            self.pelaaja.rect.centery,
-                            vihollinen.rect.center,
-                            10,  # koko
-                            7,   # nopeus
-                            self.ammus_damage   # damage
-                        )
-                        self.ammukset.append(uusi_ammus)
-                        self.viimelaukaus = nyt
-
-            # Päivitetään kaikki ammukset kerran per frame ja tarkistetaan osumat
-            for ammus in self.ammukset[:]:
-                ammus.päivitä(self.näyttö)
-
-                osui = False
-                for vihollinen in self.viholliset:
-                    if ammus.rect.colliderect(vihollinen.rect):
-                        vihollinen.health -= ammus.damage
-                        osui = True
-                        break
-
-                # Poistetaan ammus jos se osui tai lensi ruudun ulkopuolelle
-                if osui or not self.näyttö.get_rect().colliderect(ammus.rect):
-                    self.ammukset.remove(ammus)
-
-            # Poistetaan kuolleet viholliset ja annetaan pisteet
-            for vihollinen in self.viholliset[:]:
-                if vihollinen.health <= 0:
-                    self.viholliset.remove(vihollinen)
-                    self.score.lisää_pisteitä(1)
-
-            # Piirretään score ja aika
-            self.score.piirrä(self.näyttö)
-
-            # Piirretään GUI
-            self.gui.piirrä(self.score.pisteet)
-
-            # Asetetaan fps ja flipataan näyttö jotta kaikki tulee näkyville
             pygame.display.flip()
             self.fps.tick(60)
 

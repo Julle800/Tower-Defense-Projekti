@@ -22,10 +22,9 @@ class Ammus:
         self.rect.center = (round(self.pos.x), round(self.pos.y))
 
     # Päivittää ammuksen sijainnin
-    def päivitä(self, näyttö):
+    def päivitä(self):
         self.pos += self.suunta * self.nopeus
         self.rect.center = (round(self.pos.x), round(self.pos.y))
-        self.piirrä(näyttö)
 
 
     #Piirtää ammuksen

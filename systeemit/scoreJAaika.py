@@ -4,8 +4,13 @@ class scoreJAaika:
     def __init__(self):
         self.pisteet = 0    #käytettävissä oleva määrä
         self.pisteet_yhteensä = 0   #kaikki ansaitut, ennätystä varten
-        self.alkuaika = pygame.time.get_ticks()
+        self.aika_ms = 0
         self.fontti = pygame.font.SysFont("arial", 24)
+
+
+    #Funktio ajan päivitykseen jotta peli käyttää samaa kelloa peli.py
+    def päivitä(self, dt):
+        self.aika_ms += dt
 
     #Funktio pisteiden lisäämiseen
     def lisää_pisteitä(self, määrä=1):
@@ -22,7 +27,7 @@ class scoreJAaika:
 
     #funktio jotta aika näkyy sekunteinta myös
     def aika_sekunteina(self):
-        return (pygame.time.get_ticks() - self.alkuaika) // 1000
+        return int(self.aika_ms // 1000)
 
     #piirtää näytölle score ja aika GUI
     def piirrä(self, näyttö):

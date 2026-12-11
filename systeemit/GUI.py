@@ -17,11 +17,11 @@ class GUI:
 
         #Päivitykset samalla tavalla uusia
         self.päivitykset = [
-            {"nimi": "Damage",   "taso": 0, "max_taso": 20, "hinta": 5},
+            {"nimi": "Damage",   "taso": 0, "max_taso": 20, "hinta": 3},
             {"nimi": "Firerate",   "taso": 0, "max_taso": 10, "hinta": 5},
             {"nimi": "Range",    "taso": 0, "max_taso": 3, "hinta": 15},
-            {"nimi": "Health",   "taso": 0, "max_taso": 20, "hinta": 5},
-            {"nimi": "Regeneration", "taso": 0, "max_taso": 5, "hinta": 10},
+            {"nimi": "Health",   "taso": 0, "max_taso": 20, "hinta": 3},
+            {"nimi": "Regeneration", "taso": 0, "max_taso": 5, "hinta": 5},
         ]
 
         #Tekee jokaselle päivitykselle oman napin käyttäen looppia
@@ -34,7 +34,7 @@ class GUI:
             )
 
         #NopeutusNappi
-        self.nopeudet = [1, 3, 5]
+        self.nopeudet = [1, 3, 5, 10]
         self.nopeusIndeksi = 0
         self.nopeus = 1
 

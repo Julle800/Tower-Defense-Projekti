@@ -7,7 +7,6 @@ class Pelaaja:
         self.playerhealth = playerhealth
         self.max_health = playerhealth #jotta regen pysähtyy max healthiin
         self.regenrate = 0
-        self.viime_regen = pygame.time.get_ticks()
         self.koko = koko
         self.väri = väri
         self.areaRange = areaRange #Pelaajan range
@@ -15,16 +14,9 @@ class Pelaaja:
         #Käytetään esim näytölle piirtämiseen
         self.rect = pygame.Rect(x, y, koko, koko)
 
-    def päivitä_regen(self):
-        nyt = pygame.time.get_ticks()
-
-        if self.playerhealth >= self.max_health or self.regenrate <= 0:
-            self.viime_regen = nyt
-            return
-
-        kulunut = (nyt - self.viime_regen) / 1000   # sekunteina
-        self.playerhealth = min(self.max_health, self.playerhealth + self.regen_per_sek * kulunut)
-        self.viime_regen = nyt
+    def päivitä_regen(self, dt):   # dt sekunteina
+        if self.regenrate > 0 and self.playerhealth < self.max_health:
+            self.playerhealth = min(self.max_health, self.playerhealth + self.regenrate * dt)
 
     #Health bar piirtäminen täällä
     def piirrä_healthbar(self, näyttö):

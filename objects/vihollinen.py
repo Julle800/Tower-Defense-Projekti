@@ -18,32 +18,26 @@ class Vihollinen:
 
     #Päivittää Vihollisen
 
-    def päivitä(self, näyttö, pelaaja):
+    def päivitä(self, näyttö, pelaaja, nyt):
         kohde = pygame.math.Vector2(pelaaja.rect.center)
         suunta = kohde - self.pos
 
         if suunta.length() > 0:
             suunta = suunta.normalize()
-
-            #Tallennetaan vanha sijainti ennen liikkumista
             vanha_pos = self.pos.copy()
 
-            #Liikutaan ja päivitetään rect heti tarkistusta varten
             self.pos += suunta * self.nopeus
             self.rect.center = (round(self.pos.x), round(self.pos.y))
 
-            #Jos osuu pelaajaan perutaan liike ja tehdään vahinkoa
             if self.rect.colliderect(pelaaja.rect):
                 self.pos = vanha_pos
                 self.rect.center = (round(self.pos.x), round(self.pos.y))
 
-                nyt = pygame.time.get_ticks()
                 if nyt - self.viime_lyönti >= self.lyönti_viive:
                     pelaaja.playerhealth -= self.vahinko
                     self.viime_lyönti = nyt
-                    print(f"Pelaajan HP: {pelaaja.playerhealth}")
 
-        self.piirrä(näyttö)
+            self.piirrä(näyttö)
 
     #Piirtää Vihollisen
     def piirrä(self, näyttö):
